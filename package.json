@@ -1,0 +1,21 @@
+{
+  "name": "kidsafe-playwright-tests",
+  "version": "1.0.0",
+  "description": "End-to-end and security-rules tests for the KidSafe parent app, written with Playwright and the Firebase Emulator Suite",
+  "scripts": {
+    "test": "node support/get-app.mjs && firebase emulators:exec --only auth,firestore --project demo-kidsafe \"playwright test\"",
+    "test:headed": "node support/get-app.mjs && firebase emulators:exec --only auth,firestore --project demo-kidsafe \"playwright test --headed\"",
+    "test:ui": "node support/get-app.mjs && firebase emulators:exec --only auth,firestore --project demo-kidsafe \"playwright test --ui\"",
+    "report": "playwright show-report"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^4.0.1",
+    "@playwright/test": "^1.63.0",
+    "firebase": "11.0.2",
+    "firebase-admin": "^14.6.0",
+    "firebase-tools": "^15.39.0",
+    "leaflet": "1.9.4"
+  },
+  "private": true
+}
